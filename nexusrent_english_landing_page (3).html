@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusRent — Trusted WhatsApp Account Rental Platform</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nexus: {
+                            blue: '#0066FF',
+                            hover: '#0052CC',
+                            light: '#F0F6FF',
+                            dark: '#0B132B',
+                            slate: '#1E293B',
+                            accent: '#38BDF8',
+                            cyan: '#06B6D4'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .bg-grid-pattern {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .glow-logo {
+            filter: drop-shadow(0 0 12px rgba(0, 102, 255, 0.75));
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-nexus-blue selection:text-white">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Official App Icon SVG Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 flex items-center justify-center rounded-xl shadow-lg group-hover:scale-105 transition-transform duration-200 overflow-hidden">
+                    <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="nav_bg_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0E3386" />
+                                <stop offset="50%" stop-color="#07194A" />
+                                <stop offset="100%" stop-color="#040D29" />
+                            </linearGradient>
+                            <linearGradient id="nav_wave_grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.35" />
+                                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.1" />
+                            </linearGradient>
+                            <linearGradient id="nav_stem_grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#0284C7" />
+                                <stop offset="50%" stop-color="#1D4ED8" />
+                                <stop offset="100%" stop-color="#1E3A8A" />
+                            </linearGradient>
+                            <linearGradient id="nav_diag_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#67E8F9" />
+                                <stop offset="50%" stop-color="#22D3EE" />
+                                <stop offset="100%" stop-color="#0EA5E9" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Rounded Square Base -->
+                        <rect width="100" height="100" rx="24" fill="url(#nav_bg_grad)" />
+                        <!-- Subtle Diagonal Wave Sheen -->
+                        <path d="M0 65 C 35 45, 65 25, 100 0 L 100 45 C 70 65, 40 85, 0 100 Z" fill="url(#nav_wave_grad)" />
+                        <!-- Left Vertical Stem -->
+                        <rect x="25" y="25" width="18" height="50" rx="3" fill="url(#nav_stem_grad)" />
+                        <!-- Right Vertical Stem -->
+                        <rect x="57" y="25" width="18" height="50" rx="3" fill="url(#nav_stem_grad)" />
+                        <!-- Glowing Cyan Diagonal Stroke -->
+                        <path d="M27.5 27.5 L72.5 72.5" stroke="url(#nav_diag_grad)" stroke-width="11" stroke-linecap="round" />
+                        <!-- Subtle Inner Border -->
+                        <rect x="1" y="1" width="98" height="98" rx="23" stroke="#38BDF8" stroke-opacity="0.2" stroke-width="1.5" />
+                    </svg>
+                </div>
+                <span class="text-2xl font-extrabold tracking-tight text-nexus-dark">Nexus<span class="text-nexus-blue">Rent</span></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-slate-600 text-sm">
+                <a href="#home" class="hover:text-nexus-blue transition-colors">Home</a>
+                <a href="#system" class="hover:text-nexus-blue transition-colors">System</a>
+                <a href="#agent" class="hover:text-nexus-blue transition-colors">Agent Program</a>
+                <a href="#free-accounts" class="hover:text-nexus-blue transition-colors">Free Numbers</a>
+                <a href="#criteria" class="hover:text-nexus-blue transition-colors">Criteria</a>
+                <a href="#community" class="hover:text-nexus-blue transition-colors">Community</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/6281338329785" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center gap-2 bg-nexus-blue hover:bg-nexus-hover text-white px-5 py-2.5 rounded-full font-semibold text-sm shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Contact Us</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-10 pb-16 lg:py-20 overflow-hidden bg-slate-50/70 border-b border-slate-100 bg-grid-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-nexus-blue text-xs font-bold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-nexus-blue animate-pulse"></span>
+                        NEXUSRENT / WHATSAPP ACCOUNT RENTAL
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-slate-900 leading-[1.15] tracking-tight">
+                        Trusted WhatsApp Account <span class="text-nexus-blue">Rental Platform</span>
+                    </h1>
+                    
+                    <p class="text-slate-600 text-base sm:text-lg font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Rent out your WhatsApp account and earn <span class="font-bold text-slate-900 bg-yellow-100 px-2 py-0.5 rounded">$2 to $50 USD</span> per account. We are actively seeking as many WhatsApp accounts as possible!
+                    </p>
+
+                    <div class="pt-2 flex flex-wrap sm:flex-nowrap items-center justify-center lg:justify-start gap-3.5">
+                        <a href="https://wa.me/6281338329785" target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2.5 bg-nexus-blue hover:bg-nexus-hover text-white px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base shadow-lg shadow-blue-600/20 hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Start Renting Accounts</span>
+                        </a>
+                        <a href="https://t.me/NexusRent7" target="_blank" rel="noopener noreferrer"
+                           style="background-color: #0B132B;"
+                           class="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2.5 bg-slate-900 hover:bg-slate-800 text-white px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base shadow-md transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-brands fa-telegram text-xl text-sky-400"></i>
+                            <span>Join Telegram</span>
+                        </a>
+                    </div>
+
+                    <!-- Micro Feature Badges -->
+                    <div class="pt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-slate-200/80 text-left">
+                        <div class="flex items-center justify-center lg:justify-start gap-2 text-slate-700 text-xs sm:text-sm font-semibold">
+                            <i class="fa-solid fa-circle-check text-nexus-blue"></i> Fastest Payout
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start gap-2 text-slate-700 text-xs sm:text-sm font-semibold">
+                            <i class="fa-solid fa-circle-check text-nexus-blue"></i> Few Minutes Setup
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start gap-2 text-slate-700 text-xs sm:text-sm font-semibold">
+                            <i class="fa-solid fa-circle-check text-nexus-blue"></i> Free Number Supply
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Graphic Banner -->
+                <div class="lg:col-span-5 relative">
+                    <div style="background-color: #0B132B;" class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-2xl relative border border-slate-700/70">
+                        
+                        <!-- Futuristic Logo Header inside Card -->
+                        <div class="flex justify-between items-center mb-4 border-b border-slate-700/60 pb-3.5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl flex items-center justify-center overflow-hidden shadow-md flex-shrink-0">
+                                    <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <linearGradient id="card_bg_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#0E3386" />
+                                                <stop offset="50%" stop-color="#07194A" />
+                                                <stop offset="100%" stop-color="#040D29" />
+                                            </linearGradient>
+                                            <linearGradient id="card_stem_grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                <stop offset="0%" stop-color="#0284C7" />
+                                                <stop offset="100%" stop-color="#1E3A8A" />
+                                            </linearGradient>
+                                            <linearGradient id="card_diag_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#67E8F9" />
+                                                <stop offset="100%" stop-color="#0EA5E9" />
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="100" height="100" rx="24" fill="url(#card_bg_grad)" />
+                                        <rect x="25" y="25" width="18" height="50" rx="3" fill="url(#card_stem_grad)" />
+                                        <rect x="57" y="25" width="18" height="50" rx="3" fill="url(#card_stem_grad)" />
+                                        <path d="M27.5 27.5 L72.5 72.5" stroke="url(#card_diag_grad)" stroke-width="11" stroke-linecap="round" />
+                                        <rect x="1" y="1" width="98" height="98" rx="23" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="1.5" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-mono text-sky-400 tracking-wider uppercase">NEXUSRENT / EXPERIENCE</span>
+                                    <h3 class="text-sm font-bold text-white leading-snug">Digital Access, With Clarity.</h3>
+                                </div>
+                            </div>
+                            <span class="text-xs font-mono bg-slate-800 px-2.5 py-1 rounded-full text-slate-300 border border-slate-700/60 flex-shrink-0">NR—01</span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div style="background-color: #15223E;" class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-sky-400 flex items-center justify-center flex-shrink-0 font-bold">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">Track 1: Agent Program</h4>
+                                    <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">Special pricing margin ($0.0111/msg) & team management system.</p>
+                                </div>
+                            </div>
+
+                            <div style="background-color: #15223E;" class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 font-bold">
+                                    <i class="fa-solid fa-sim-card"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">Track 2: Free Numbers Track</h4>
+                                    <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">Thousands of free WA Business numbers at <strong class="text-white">$0.022 USD net</strong> per message!</p>
+                                </div>
+                            </div>
+
+                            <div style="background-color: #15223E;" class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 font-bold">
+                                    <i class="fa-solid fa-award"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">$600 USD Target Bonus</h4>
+                                    <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">Achieve 500 active qualified accounts to unlock instant bonus.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3.5 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-300">
+                            <span>Network Status: <span class="text-emerald-400 font-semibold">● Active Account Intake</span></span>
+                            <span class="text-slate-400">2026 Platform</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Work System Section -->
+    <section id="system" class="py-16 md:py-24 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-nexus-blue font-bold text-sm uppercase tracking-wider">WORKFLOW SYSTEM</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-nexus-dark mt-2">How It Works</h2>
+                <p class="text-slate-600 mt-3 text-base">Simple 3-step system designed for maximum clarity and effortless earnings.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <!-- Step 1 -->
+                <div class="bg-slate-50 hover:bg-nexus-light/50 border border-slate-200/80 rounded-2xl p-8 transition-all hover:shadow-xl group relative">
+                    <div class="w-14 h-14 bg-nexus-blue text-white rounded-2xl flex items-center justify-center font-extrabold text-xl shadow-lg shadow-nexus-blue/30 mb-6 group-hover:scale-110 transition-transform">
+                        01
+                    </div>
+                    <h3 class="text-xl font-extrabold text-nexus-dark mb-2">Rent Account</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Submit your qualified WhatsApp account (only takes a few minutes to submit) or pick numbers from our free WhatsApp Business list.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-slate-50 hover:bg-nexus-light/50 border border-slate-200/80 rounded-2xl p-8 transition-all hover:shadow-xl group relative">
+                    <div class="w-14 h-14 bg-nexus-blue text-white rounded-2xl flex items-center justify-center font-extrabold text-xl shadow-lg shadow-nexus-blue/30 mb-6 group-hover:scale-110 transition-transform">
+                        02
+                    </div>
+                    <h3 class="text-xl font-extrabold text-nexus-dark mb-2">Calculate Earnings</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Sent messages are automatically tracked and calculated based on your track's specific rate per message.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-slate-50 hover:bg-nexus-light/50 border border-slate-200/80 rounded-2xl p-8 transition-all hover:shadow-xl group relative">
+                    <div class="w-14 h-14 bg-nexus-blue text-white rounded-2xl flex items-center justify-center font-extrabold text-xl shadow-lg shadow-nexus-blue/30 mb-6 group-hover:scale-110 transition-transform">
+                        03
+                    </div>
+                    <h3 class="text-xl font-extrabold text-nexus-dark mb-2">Receive Payment</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Receive fast, transparent payouts straight to your account or wallet as soon as possible.
+                    </p>
+                </div>
+            </div>
+
+            <!-- PDF Guide Google Drive Banner -->
+            <div class="mt-12 bg-gradient-to-r from-slate-900 to-nexus-dark rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+                <div class="flex items-center gap-5">
+                    <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-yellow-400 text-2xl flex-shrink-0 border border-white/20">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-white">Need Detailed Step-by-Step Instructions?</h4>
+                        <p class="text-slate-300 text-sm mt-1">Read the official NexusRent workflow and setup guide stored on Google Drive.</p>
+                    </div>
+                </div>
+                <a href="https://drive.google.com/file/d/1PesMuVm3pck8mFdsqxKYphsJonEAOZYa/view?usp=sharing" 
+                   target="_blank" rel="noopener noreferrer"
+                   class="whitespace-nowrap bg-nexus-blue hover:bg-nexus-hover text-white px-6 py-3.5 rounded-xl font-bold text-sm shadow-md transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-down-long"></i> Open Google Drive Guide
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Track 1: Agent Program Section -->
+    <section id="agent" class="py-16 md:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-nexus-blue font-bold text-sm uppercase tracking-wider">TRACK #1 — AGENT NETWORK</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-nexus-dark mt-2">Become an Official NexusRent Agent</h2>
+                <p class="text-slate-600 mt-3 text-base">Earn long-term stable income ($60 – $1,000+ USD) by building and managing your partnership network.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Agent Info Column -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-md space-y-8">
+                    
+                    <div>
+                        <span class="bg-nexus-blue/10 text-nexus-blue px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider">Agent Special Rates</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-nexus-dark mt-2">JOIN AGENT & EARN $60 – $1,000+ USD</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mt-2">
+                            Expand your partnership network. Become a NexusRent Agent to unlock special tier pricing, earn price differential margins on every qualified message, and qualify for high-tier milestone bonuses.
+                        </p>
+                    </div>
+
+                    <!-- Requirements & Benefits -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100">
+                            <h4 class="font-bold text-nexus-dark text-base mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-clipboard-check text-nexus-blue"></i> Agent Requirements
+                            </h4>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-nexus-blue font-bold">•</span>
+                                    <span><strong>Stable Deposit:</strong> Submit min 1 WA account/day consistently (takes just a few minutes).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-nexus-blue font-bold">•</span>
+                                    <span><strong>Payout Schedule:</strong> Fastest payout processed as soon as possible.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-nexus-blue font-bold">•</span>
+                                    <span><strong>Min Threshold:</strong> Min 2 WA accounts per 2 days to maintain agent rate.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100">
+                            <h4 class="font-bold text-nexus-dark text-base mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-trophy text-amber-500"></i> Agent Benefits
+                            </h4>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-500 font-bold">•</span>
+                                    <span><strong>Special Rates:</strong> Exclusive base rate structure from central.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-500 font-bold">•</span>
+                                    <span><strong>Margin Differential:</strong> Profit from sub-agent price gaps.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-500 font-bold">•</span>
+                                    <span><strong>Milestone Bonuses:</strong> Earn up to $600 USD per 500 active accounts.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Agent Price Structure Table -->
+                    <div>
+                        <h4 class="font-bold text-nexus-dark text-base mb-3">Agent Profit Mechanism (Margin Differential)</h4>
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-xs sm:text-sm text-left">
+                                <thead class="bg-slate-100 text-slate-700 font-bold uppercase text-[11px] tracking-wider">
+                                    <tr>
+                                        <th class="py-3 px-4">Description</th>
+                                        <th class="py-3 px-4 text-right">Rate / Message</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 font-medium">
+                                    <tr>
+                                        <td class="py-3 px-4 text-slate-600">Base rate from Central HQ to Agent</td>
+                                        <td class="py-3 px-4 text-right font-mono font-semibold text-slate-800">$0.0278 / msg</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 text-slate-600">Example rate given by Agent to Sub-mitra (downline)</td>
+                                        <td class="py-3 px-4 text-right font-mono font-semibold text-slate-800">$0.0167 / msg</td>
+                                    </tr>
+                                    <tr class="bg-emerald-50/70 text-emerald-900 font-bold">
+                                        <td class="py-3 px-4">Agent Net Margin Differential</td>
+                                        <td class="py-3 px-4 text-right font-mono text-emerald-600">$0.0111 / msg</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2 italic">Formula: <strong>Agent Margin = Total Qualified Messages × $0.0111 USD</strong>.</p>
+                    </div>
+
+                    <!-- Agent Simulation Table -->
+                    <div>
+                        <h4 class="font-bold text-nexus-dark text-base mb-3">Agent Profit Simulation Table</h4>
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-xs sm:text-sm text-left">
+                                <thead class="bg-slate-100 text-slate-700 font-bold uppercase text-[11px] tracking-wider">
+                                    <tr>
+                                        <th class="py-3 px-4">Messages / Account</th>
+                                        <th class="py-3 px-4">Margin / Account</th>
+                                        <th class="py-3 px-4 text-right">Total 30 Accounts / Month</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 font-mono text-xs sm:text-sm">
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-4 font-sans text-slate-700">85 msgs</td>
+                                        <td class="py-2.5 px-4 text-slate-600">$0.95</td>
+                                        <td class="py-2.5 px-4 text-right font-bold text-nexus-blue">$28.39</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-4 font-sans text-slate-700">250 msgs</td>
+                                        <td class="py-2.5 px-4 text-slate-600">$2.78</td>
+                                        <td class="py-2.5 px-4 text-right font-bold text-nexus-blue">$83.49</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-4 font-sans text-slate-700">500 msgs</td>
+                                        <td class="py-2.5 px-4 text-slate-600">$5.57</td>
+                                        <td class="py-2.5 px-4 text-right font-bold text-nexus-blue">$167.00</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-4 font-sans text-slate-700">1,000 msgs</td>
+                                        <td class="py-2.5 px-4 text-slate-600">$11.13</td>
+                                        <td class="py-2.5 px-4 text-right font-bold text-nexus-blue">$334.00</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-4 font-sans text-slate-700">2,000 msgs</td>
+                                        <td class="py-2.5 px-4 text-slate-600">$22.26</td>
+                                        <td class="py-2.5 px-4 text-right font-bold text-nexus-blue">$668.00</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-4 font-sans text-slate-700">3,000 msgs</td>
+                                        <td class="py-2.5 px-4 text-slate-600">$33.40</td>
+                                        <td class="py-2.5 px-4 text-right font-bold text-nexus-blue">$1,001.95</td>
+                                    </tr>
+                                    <tr class="bg-nexus-light/80 font-bold">
+                                        <td class="py-2.5 px-4 font-sans text-nexus-dark">4,500 msgs</td>
+                                        <td class="py-2.5 px-4 text-nexus-dark">$50.10</td>
+                                        <td class="py-2.5 px-4 text-right text-nexus-blue">$1,502.92</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- $600 USD Bonus Banner -->
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-6 relative">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-amber-500 text-white rounded-xl flex items-center justify-center text-xl flex-shrink-0 shadow-md">
+                                <i class="fa-solid fa-gift"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-amber-900 font-extrabold text-lg">$600 USD ADDITIONAL BONUS</h4>
+                                <p class="text-amber-800 text-sm mt-1">Earn an instant <strong>$600 USD bonus</strong> for every milestone of 500 qualified accounts achieved.</p>
+                                <ul class="mt-3 text-xs text-amber-900/80 space-y-1 list-disc list-inside font-medium">
+                                    <li>Milestone target: 500 qualified accounts.</li>
+                                    <li>Requirement: Each account must achieve min 30 sent messages.</li>
+                                    <li>Payout schedules follow official Agent guidelines.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Interactive Agent Calculator -->
+                <div class="lg:col-span-5 bg-nexus-dark text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-800 sticky top-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                        <div class="w-10 h-10 rounded-xl bg-nexus-blue flex items-center justify-center text-white font-bold">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-lg text-white">Agent Calculator</h3>
+                            <p class="text-xs text-slate-400">Based on $0.0111 USD/message margin.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Number of Managed WA Accounts</label>
+                            <input type="number" id="calcAgentAccs" value="30" min="1" max="500" 
+                                   class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-white font-bold text-base focus:outline-none focus:border-nexus-blue">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Average Messages per Account</label>
+                            <select id="calcAgentMsgs" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-white font-semibold text-sm focus:outline-none focus:border-nexus-blue">
+                                <option value="85">85 Messages ($0.95 / acc)</option>
+                                <option value="250">250 Messages ($2.78 / acc)</option>
+                                <option value="500" selected>500 Messages ($5.57 / acc)</option>
+                                <option value="1000">1,000 Messages ($11.13 / acc)</option>
+                                <option value="2000">2,000 Messages ($22.26 / acc)</option>
+                                <option value="3000">3,000 Messages ($33.40 / acc)</option>
+                                <option value="4500">4,500 Messages ($50.10 / acc)</option>
+                            </select>
+                        </div>
+
+                        <!-- Results -->
+                        <div class="bg-slate-800/80 rounded-2xl p-5 border border-slate-700 space-y-3 mt-6">
+                            <div class="flex justify-between items-center text-xs text-slate-400">
+                                <span>Agent Margin / Acc:</span>
+                                <span id="agentMarginPerAcc" class="font-mono text-white font-bold">$5.57 USD</span>
+                            </div>
+                            <div class="flex justify-between items-center border-t border-slate-700 pt-3">
+                                <span class="text-xs font-semibold text-slate-300">Total Monthly USD:</span>
+                                <span id="agentTotalUSD" class="font-mono font-extrabold text-2xl text-emerald-400">$167.00 USD</span>
+                            </div>
+                        </div>
+
+                        <a href="https://wa.me/6281338329785" target="_blank" rel="noopener noreferrer" 
+                           class="w-full mt-4 bg-nexus-blue hover:bg-nexus-hover text-white text-center py-3 rounded-xl font-bold text-sm block transition-all shadow-lg">
+                            Apply for Agent Track
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Track 2: Free Accounts Section -->
+    <section id="free-accounts" class="py-16 md:py-24 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">TRACK #2 — NO PERSONAL NUMBERS REQUIRED</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-nexus-dark mt-2">Free Accounts Provided by Us</h2>
+                <p class="text-slate-600 mt-3 text-base">Don't have extra WhatsApp accounts? We supply thousands of ready-to-use WhatsApp Business numbers absolutely free.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Free Accounts Details Column -->
+                <div class="lg:col-span-7 bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-md space-y-8">
+                    
+                    <div>
+                        <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider">100% Net Profit Track</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-nexus-dark mt-2">Free Numbers at $0.022 USD Net / Message</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mt-3">
+                            We provide a continuously updated list of ready WhatsApp Business numbers to you. Grab as many numbers as you can on a <strong>first-come, first-served</strong> basis! We also share secret optimization tricks to fortify these accounts and maximize their throughput.
+                        </p>
+                        <div class="mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-semibold">
+                            <i class="fa-solid fa-circle-info text-emerald-600 mr-1"></i>
+                            <strong>No Cuts or Agent Splits:</strong> All earnings on this track are 100% net profit directly to you at a fixed rate of <strong>$0.022 USD per message</strong>.
+                        </div>
+                    </div>
+
+                    <!-- Free Accounts Rates & Simulation Table -->
+                    <div>
+                        <h4 class="font-bold text-nexus-dark text-base mb-3">Earnings Simulation for Free Accounts ($0.022 USD/msg)</h4>
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl bg-white">
+                            <table class="w-full text-xs sm:text-sm text-left">
+                                <thead class="bg-slate-100 text-slate-700 font-bold uppercase text-[11px] tracking-wider">
+                                    <tr>
+                                        <th class="py-3 px-4">Messages / Free Account</th>
+                                        <th class="py-3 px-4">Net Payout / Account</th>
+                                        <th class="py-3 px-4 text-right">Total 30 Free Accounts</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 font-mono text-xs sm:text-sm">
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-4 font-sans text-slate-700">85 msgs</td>
+                                        <td class="py-2.5 px-4 text-slate-600">$1.87 USD</td>
+                                        <td class="py-2.5 px-4 text-right font-bold text-emerald-600">$56.10 USD</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-4 font-sans text-slate-700">250 msgs</td>
+                                        <td class="py-2.5 px-4 text-slate-600">$5.50 USD</td>
+                                        <td class="py-2.5 px-4 text-right font-bold text-emerald-600">$165.00 USD</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-4 font-sans text-slate-700">500 msgs</td>
+                                        <td class="py-2.5 px-4 text-slate-600">$11.00 USD</td>
+                                        <td class="py-2.5 px-4 text-right font-bold text-emerald-600">$330.00 USD</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-4 font-sans text-slate-700">1,000 msgs</td>
+                                        <td class="py-2.5 px-4 text-slate-600">$22.00 USD</td>
+                                        <td class="py-2.5 px-4 text-right font-bold text-emerald-600">$660.00 USD</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-4 font-sans text-slate-700">2,000 msgs</td>
+                                        <td class="py-2.5 px-4 text-slate-600">$44.00 USD</td>
+                                        <td class="py-2.5 px-4 text-right font-bold text-emerald-600">$1,320.00 USD</td>
+                                    </tr>
+                                    <tr class="bg-emerald-50/80 font-bold">
+                                        <td class="py-2.5 px-4 font-sans text-emerald-950">3,000 msgs</td>
+                                        <td class="py-2.5 px-4 text-emerald-950">$66.00 USD</td>
+                                        <td class="py-2.5 px-4 text-right text-emerald-600">$1,980.00 USD</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Interactive Free Track Calculator -->
+                <div class="lg:col-span-5 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-800 sticky top-24 space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center text-white font-bold">
+                            <i class="fa-solid fa-sim-card"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-lg text-white">Free Accounts Calculator</h3>
+                            <p class="text-xs text-slate-400">Fixed rate: $0.022 USD net/message.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Number of Free Accounts Used</label>
+                            <input type="number" id="calcFreeAccs" value="10" min="1" max="500" 
+                                   class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-white font-bold text-base focus:outline-none focus:border-emerald-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Average Messages per Account</label>
+                            <select id="calcFreeMsgs" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-white font-semibold text-sm focus:outline-none focus:border-emerald-500">
+                                <option value="85">85 Messages ($1.87 / acc)</option>
+                                <option value="250">250 Messages ($5.50 / acc)</option>
+                                <option value="500" selected>500 Messages ($11.00 / acc)</option>
+                                <option value="1000">1,000 Messages ($22.00 / acc)</option>
+                                <option value="2000">2,000 Messages ($44.00 / acc)</option>
+                                <option value="3000">3,000 Messages ($66.00 / acc)</option>
+                            </select>
+                        </div>
+
+                        <!-- Results -->
+                        <div class="bg-slate-800/80 rounded-2xl p-5 border border-slate-700 space-y-3 mt-6">
+                            <div class="flex justify-between items-center text-xs text-slate-400">
+                                <span>Net Earnings / Acc:</span>
+                                <span id="freeEarnPerAcc" class="font-mono text-white font-bold">$11.00 USD</span>
+                            </div>
+                            <div class="flex justify-between items-center border-t border-slate-700 pt-3">
+                                <span class="text-xs font-semibold text-slate-300">Total Net Earnings USD:</span>
+                                <span id="freeTotalUSD" class="font-mono font-extrabold text-2xl text-emerald-400">$110.00 USD</span>
+                            </div>
+                        </div>
+
+                        <a href="https://t.me/NexusRent7" target="_blank" rel="noopener noreferrer" 
+                           class="w-full mt-4 bg-emerald-500 hover:bg-emerald-600 text-white text-center py-3 rounded-xl font-bold text-sm block transition-all shadow-lg">
+                            Claim Free Numbers on Telegram
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Criteria Section -->
+    <section id="criteria" class="py-16 bg-slate-50 border-t border-slate-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/80 shadow-md">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-nexus-blue font-bold text-sm uppercase tracking-wider">QUALITY STANDARDS</span>
+                    <h2 class="text-3xl font-extrabold text-nexus-dark mt-1">Ideal WhatsApp Account Criteria</h2>
+                    <p class="text-slate-600 text-sm mt-2">Accounts matching these criteria achieve higher throughput and durability.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-10 h-10 rounded-xl bg-nexus-blue text-white flex items-center justify-center font-bold flex-shrink-0">1</div>
+                        <div>
+                            <h4 class="font-bold text-nexus-dark">Account Age &gt; 6 Months</h4>
+                            <p class="text-xs text-slate-500 mt-1">Aged WhatsApp accounts possess established trust history.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-10 h-10 rounded-xl bg-nexus-blue text-white flex items-center justify-center font-bold flex-shrink-0">2</div>
+                        <div>
+                            <h4 class="font-bold text-nexus-dark">WhatsApp Business App</h4>
+                            <p class="text-xs text-slate-500 mt-1">WhatsApp Business is highly preferred (standard WhatsApp is also accepted).</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-10 h-10 rounded-xl bg-nexus-blue/20 text-nexus-blue flex items-center justify-center font-bold flex-shrink-0">3</div>
+                        <div>
+                            <h4 class="font-bold text-nexus-dark">Meta One & Business Broadcast <span class="text-slate-400 font-normal text-xs">(Optional)</span></h4>
+                            <p class="text-xs text-slate-500 mt-1">Enhances broadcasting stability and account capacity.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-10 h-10 rounded-xl bg-nexus-blue/20 text-nexus-blue flex items-center justify-center font-bold flex-shrink-0">4</div>
+                        <div>
+                            <h4 class="font-bold text-nexus-dark">WhatsApp AI Agent Feature <span class="text-slate-400 font-normal text-xs">(Optional)</span></h4>
+                            <p class="text-xs text-slate-500 mt-1">Optional feature that significantly improves account productivity.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community & Verification Section -->
+    <section id="community" class="py-16 md:py-24 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-nexus-blue font-bold text-sm uppercase tracking-wider">PROOF & TRANSPARENCY</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-nexus-dark mt-2">Official Community & Verification</h2>
+                <p class="text-slate-600 mt-3 text-base">Check live payment proofs, partner results, and join our active community channels on Telegram.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Payment Proofs -->
+                <a href="https://t.me/+L7C7f33mmwI5YWU1" target="_blank" rel="noopener noreferrer"
+                   class="group bg-slate-50 hover:bg-nexus-light/60 border border-slate-200/80 rounded-3xl p-8 transition-all hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-nexus-dark mb-2">Payment Proofs</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Verify live transaction records and payout confirmations sent to agents and partners.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-slate-200/60 flex items-center justify-between text-sm font-bold text-emerald-600">
+                        <span>View Proof Channel</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Results Portfolio -->
+                <a href="https://t.me/+_Nrlu4s5NBIxZDhl" target="_blank" rel="noopener noreferrer"
+                   class="group bg-slate-50 hover:bg-nexus-light/60 border border-slate-200/80 rounded-3xl p-8 transition-all hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-sky-500/10 text-sky-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-nexus-dark mb-2">Results Portfolio</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Examine message counts, account performance metrics, and historical logs.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-slate-200/60 flex items-center justify-between text-sm font-bold text-sky-600">
+                        <span>View Portfolio</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Discussion Group -->
+                <a href="https://t.me/+ExBxXfzLAlkyZGI1" target="_blank" rel="noopener noreferrer"
+                   class="group bg-slate-50 hover:bg-nexus-light/60 border border-slate-200/80 rounded-3xl p-8 transition-all hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-nexus-blue/10 text-nexus-blue flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-nexus-dark mb-2">Discussion Group</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Join our public community group to ask questions, share tips, and connect with other members.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-slate-200/60 flex items-center justify-between text-sm font-bold text-nexus-blue">
+                        <span>Join Discussion Group</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-16 md:py-20 bg-nexus-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">
+                Ready to Rent Accounts or Have Any Questions?
+            </h2>
+            <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-10">
+                Contact NexusRent Central Admin directly on WhatsApp or Telegram to get started right away.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://wa.me/6281338329785" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 rounded-full font-bold text-base shadow-xl transition-all transform hover:-translate-y-1">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span>Contact WhatsApp Admin</span>
+                </a>
+                <a href="https://t.me/NexusRent7" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-sky-500 hover:bg-sky-600 text-white px-8 py-4 rounded-full font-bold text-base shadow-xl transition-all transform hover:-translate-y-1">
+                    <i class="fa-brands fa-telegram text-2xl"></i>
+                    <span>Contact Telegram Admin</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-7 h-7 flex items-center justify-center rounded-lg overflow-hidden">
+                    <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="foot_bg_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0E3386" />
+                                <stop offset="100%" stop-color="#040D29" />
+                            </linearGradient>
+                            <linearGradient id="foot_stem_grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#0284C7" />
+                                <stop offset="100%" stop-color="#1E3A8A" />
+                            </linearGradient>
+                            <linearGradient id="foot_diag_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#67E8F9" />
+                                <stop offset="100%" stop-color="#0EA5E9" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="100" height="100" rx="24" fill="url(#foot_bg_grad)" />
+                        <rect x="25" y="25" width="18" height="50" rx="3" fill="url(#foot_stem_grad)" />
+                        <rect x="57" y="25" width="18" height="50" rx="3" fill="url(#foot_stem_grad)" />
+                        <path d="M27.5 27.5 L72.5 72.5" stroke="url(#foot_diag_grad)" stroke-width="11" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <span class="font-bold text-white tracking-tight">NexusRent</span>
+                <span class="text-xs text-slate-500">© 2026 NexusRent. All rights reserved.</span>
+            </div>
+            <p class="text-xs text-slate-500">Practice Landing Page UI for Digital Renting Platform.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Calculators Logic -->
+    <script>
+        // Agent Track Calculator
+        const calcAgentAccs = document.getElementById('calcAgentAccs');
+        const calcAgentMsgs = document.getElementById('calcAgentMsgs');
+        const agentMarginPerAcc = document.getElementById('agentMarginPerAcc');
+        const agentTotalUSD = document.getElementById('agentTotalUSD');
+
+        const agentMarginMap = {
+            '85': 0.95,
+            '250': 2.78,
+            '500': 5.57,
+            '1000': 11.13,
+            '2000': 22.26,
+            '3000': 33.40,
+            '4500': 50.10
+        };
+
+        function calcAgent() {
+            const accs = Math.max(1, parseInt(calcAgentAccs.value) || 1);
+            const msgKey = calcAgentMsgs.value;
+            const margin = agentMarginMap[msgKey] || 5.57;
+            const total = accs * margin;
+
+            agentMarginPerAcc.innerText = `$${margin.toFixed(2)} USD`;
+            agentTotalUSD.innerText = `$${total.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} USD`;
+        }
+
+        calcAgentAccs.addEventListener('input', calcAgent);
+        calcAgentMsgs.addEventListener('change', calcAgent);
+        calcAgent();
+
+        // Free Track Calculator ($0.022 USD / message)
+        const calcFreeAccs = document.getElementById('calcFreeAccs');
+        const calcFreeMsgs = document.getElementById('calcFreeMsgs');
+        const freeEarnPerAcc = document.getElementById('freeEarnPerAcc');
+        const freeTotalUSD = document.getElementById('freeTotalUSD');
+
+        function calcFree() {
+            const accs = Math.max(1, parseInt(calcFreeAccs.value) || 1);
+            const msgs = parseInt(calcFreeMsgs.value) || 500;
+            const rate = 0.022;
+
+            const earnPerAcc = msgs * rate;
+            const total = accs * earnPerAcc;
+
+            freeEarnPerAcc.innerText = `$${earnPerAcc.toFixed(2)} USD`;
+            freeTotalUSD.innerText = `$${total.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} USD`;
+        }
+
+        calcFreeAccs.addEventListener('input', calcFree);
+        calcFreeMsgs.addEventListener('change', calcFree);
+        calcFree();
+    </script>
+</body>
+</html>
